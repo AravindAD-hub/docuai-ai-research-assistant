@@ -1,0 +1,15 @@
+.env
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.chroma/
+chroma_db/
+data/uploads/*
+!data/uploads/.gitkeep
+*.log
+.venv314/
+data/app.db
+data/uploads/*
+!data/uploads/.gitkeep
+chroma_db/
