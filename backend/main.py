@@ -209,3 +209,9 @@ def chat_history(
     if not history:
         raise HTTPException(status_code=404, detail="Conversation not found.")
     return history
+
+
+if __name__ == "__main__":
+    import uvicorn
+
+    uvicorn.run("backend.main:app", host="127.0.0.1", port=8010, reload=True)

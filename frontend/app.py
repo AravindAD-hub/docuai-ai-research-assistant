@@ -5,7 +5,15 @@ import requests
 import streamlit as st
 
 
-API_URL = os.getenv("API_URL", "http://127.0.0.1:8000")
+def get_api_url() -> str:
+    try:
+        api_url = st.secrets["API_URL"]
+    except (KeyError, FileNotFoundError):
+        api_url = os.getenv("API_URL", "http://127.0.0.1:8010")
+    return str(api_url).rstrip("/")
+
+
+API_URL = get_api_url()
 
 st.set_page_config(
     page_title="DOCUAI",
