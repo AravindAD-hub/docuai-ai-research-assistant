@@ -5,6 +5,12 @@ from dotenv import load_dotenv
 import requests
 import streamlit as st
 
+st.set_page_config(
+    page_title="DOCUAI",
+    page_icon="📄",
+    layout="wide",
+)
+
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 load_dotenv(PROJECT_ROOT / ".env", override=True)
 
@@ -19,12 +25,6 @@ def get_api_url() -> str:
 
 API_URL = get_api_url()
 print("DOCUAI BACKEND URL:", API_URL, flush=True)
-
-st.set_page_config(
-    page_title="DOCUAI",
-    page_icon="📄",
-    layout="wide",
-)
 
 st.markdown(
     """
