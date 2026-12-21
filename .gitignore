@@ -1,5 +1,6 @@
 .env
 __pycache__/
+.venv311/
 *.py[cod]
 .pytest_cache/
 .venv/

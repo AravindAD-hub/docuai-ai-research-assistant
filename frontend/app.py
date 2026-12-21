@@ -1,19 +1,24 @@
 from pathlib import Path
 import os
 
+from dotenv import load_dotenv
 import requests
 import streamlit as st
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+load_dotenv(PROJECT_ROOT / ".env", override=True)
 
 
 def get_api_url() -> str:
     try:
         api_url = st.secrets["API_URL"]
     except (KeyError, FileNotFoundError):
-        api_url = os.getenv("API_URL", "http://127.0.0.1:8010")
+        api_url = os.getenv("API_URL", "http://127.0.0.1:8020")
     return str(api_url).rstrip("/")
 
 
 API_URL = get_api_url()
+print("DOCUAI BACKEND URL:", API_URL, flush=True)
 
 st.set_page_config(
     page_title="DOCUAI",
@@ -412,8 +417,8 @@ if not st.session_state.auth_token:
         )
         st.markdown(
             '<div class="auth-description">Turn lengthy documents into intelligent '
-            'conversations. Upload PDFs, ask questions, and get answers backed '
-            'by your sources.</div>',
+            "conversations. Upload PDFs, ask questions, and get answers backed "
+            "by your sources.</div>",
             unsafe_allow_html=True,
         )
         st.write("")
@@ -425,7 +430,7 @@ if not st.session_state.auth_token:
     with right:
         st.markdown(
             '<div class="auth-card"><h2>Welcome to DocuAI</h2>'
-            '<p>Your intelligent document research workspace.</p></div>',
+            "<p>Your intelligent document research workspace.</p></div>",
             unsafe_allow_html=True,
         )
         auth_mode = st.segmented_control(
@@ -501,7 +506,9 @@ if not st.session_state.auth_token:
                             st.session_state.auth_user = data["user"]
                             st.rerun()
                         else:
-                            st.error(response.json().get("detail", "Registration failed."))
+                            st.error(
+                                response.json().get("detail", "Registration failed.")
+                            )
                     except requests.RequestException:
                         st.error("The authentication service is unavailable.")
 
@@ -542,7 +549,9 @@ with st.sidebar:
             with st.spinner("Uploading and starting processing..."):
                 response = requests.post(
                     f"{API_URL}/documents/upload",
-                    files={"file": (uploaded.name, uploaded.getvalue(), "application/pdf")},
+                    files={
+                        "file": (uploaded.name, uploaded.getvalue(), "application/pdf")
+                    },
                     headers=auth_headers(),
                     timeout=30,
                 )
@@ -574,7 +583,9 @@ with st.sidebar:
             else:
                 st.caption(f"Failed · {document.get('error_message', '')}")
         with col2:
-            if st.button("×", key=f"delete-{document['document_id']}", help="Delete document"):
+            if st.button(
+                "×", key=f"delete-{document['document_id']}", help="Delete document"
+            ):
                 deleted = api_delete(f"/documents/{document['document_id']}")
                 if deleted.ok:
                     st.rerun()
@@ -633,7 +644,9 @@ if question:
                     timeout=90,
                 )
                 if not response.ok:
-                    st.error(response.json().get("detail", "Could not answer the question"))
+                    st.error(
+                        response.json().get("detail", "Could not answer the question")
+                    )
                 else:
                     data = response.json()
                     st.session_state.conversation_id = data["conversation_id"]

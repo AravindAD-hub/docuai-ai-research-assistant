@@ -93,6 +93,7 @@ class ChatService:
             try:
                 generated = generate_answer(prompt)
             except LLMError as exc:
+                print(f"LLM provider error: {exc}", flush=True)
                 # Preserve document-grounded behavior when the external provider is
                 # temporarily unavailable: return the retrieved passage as evidence.
                 excerpt = chunks[0]["excerpt"].strip()
