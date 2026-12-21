@@ -25,7 +25,7 @@ def get_api_url() -> str:
 
 API_URL = get_api_url()
 print("DOCUAI BACKEND URL:", API_URL, flush=True)
-
+st.title("DOCUAI STARTUP TEST")
 st.markdown(
     """
     <style>
